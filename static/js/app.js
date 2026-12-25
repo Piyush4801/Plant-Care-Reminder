@@ -546,8 +546,32 @@ async function loadDemoData() {
   }
 }
 
+// Theme Toggle (Light / Dark Mode)
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  const icon = document.getElementById("theme-toggle-icon");
+  const label = document.getElementById("theme-toggle-label");
+  if (icon && label) {
+    icon.textContent = isDark ? "☀️" : "🌙";
+    label.textContent = isDark ? "Light" : "Dark";
+  }
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const next = current === "dark" ? "light" : "dark";
+  localStorage.setItem("plant-care-theme", next);
+  applyTheme(next);
+}
+
 // Initialize event listeners when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
+  // Load saved theme preference
+  const savedTheme = localStorage.getItem("plant-care-theme") || "light";
+  applyTheme(savedTheme);
+  document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
   const today = getTodayISO();
   document.getElementById("date-added").value = today;
   document.getElementById("last-watered").value = today;
