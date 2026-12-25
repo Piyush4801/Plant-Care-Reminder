@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Care Reminder</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" onclick="navigateTo('home')">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <span class="brand-text">Plant Care Reminder</span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#dashboard" class="nav-link" data-section="dashboard">Dashboard</a>
+        <a href="#my-plants" class="nav-link" data-section="my-plants">My Plants</a>
+        <a href="#add-plant" class="nav-link" data-section="add-plant">Add Plant</a>
+        <a href="#reminders" class="nav-link" data-section="reminders">
+          Reminders
+          <span id="nav-reminder-badge" class="nav-badge hidden">0</span>
+        </a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOMEPAGE SECTION -->
+    <section id="home" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">🌱 Smart &amp; Simple Plant Care</span>
+          <h1>Plant Care Reminder</h1>
+          <p class="hero-tagline">Take Care of Your Plants, Grow a Greener Future.</p>
+          <p class="hero-description">
+            Keep track of every plant in your home or garden. Log watering schedules,
+            monitor upcoming fertilizer dates, and get clear reminders before your
+            green friends get thirsty.
+          </p>
+          <div class="hero-actions">
+            <a href="#add-plant" class="btn btn-primary" onclick="navigateTo('add-plant')">
+              Get Started →
+            </a>
+            <a href="#dashboard" class="btn btn-outline" onclick="navigateTo('dashboard')">
+              View Dashboard
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon">💧</span>
+              <div>
+                <strong>Auto Watering Dates</strong>
+                <p>Calculates next watering automatically</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">🌾</span>
+              <div>
+                <strong>Fertilizer Alerts</strong>
+                <p>Never miss a feeding schedule</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">💾</span>
+              <div>
+                <strong>Saved in SQLite</strong>
+                <p>Your plant data stays safe locally</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img
+              src="/static/images/hero-plants.svg"
+              alt="Illustration of healthy indoor potted plants"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD SECTION -->
+    <section id="dashboard" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Plant Care Dashboard</h2>
+            <p class="section-subtitle">Live overview of your plant collection from the database.</p>
+          </div>
+          <div class="header-actions">
+            <button id="load-demo-btn" class="btn btn-outline btn-sm" onclick="loadDemoData()">
+              ✨ Load Demo Plants
+            </button>
+            <a href="#add-plant" class="btn btn-primary btn-sm" onclick="navigateTo('add-plant')">
+              + Add Plant
+            </a>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-green">🪴</div>
+            <div>
+              <span class="stat-label">Total Plants</span>
+              <h3 id="stat-total-plants" class="stat-value">0</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-amber">💧</div>
+            <div>
+              <span class="stat-label">Needs Watering Now</span>
+              <h3 id="stat-needs-watering" class="stat-value">0</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-blue">📅</div>
+            <div>
+              <span class="stat-label">Upcoming (Next 3 Days)</span>
+              <h3 id="stat-upcoming-watering" class="stat-value">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Lists -->
+        <div class="dashboard-panels">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>💧 Needs Watering &amp; Upcoming</h3>
+              <a href="#reminders" class="panel-link" onclick="navigateTo('reminders')">See all →</a>
+            </div>
+            <div id="dashboard-upcoming-list" class="mini-list">
+              <p class="empty-text">No plants added yet.</p>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>🌱 Recently Added Plants</h3>
+              <a href="#my-plants" class="panel-link" onclick="navigateTo('my-plants')">View all →</a>
+            </div>
+            <div id="dashboard-recent-list" class="mini-list">
+              <p class="empty-text">No plants added yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY PLANTS SECTION -->
+    <section id="my-plants" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>My Plants</h2>
+            <p class="section-subtitle">Manage your plants, view watering dates, or edit details.</p>
+          </div>
+          <div class="search-box">
+            <input
+              type="text"
+              id="plant-search"
+              placeholder="Search by plant name or type..."
+              aria-label="Search plants"
+            />
+          </div>
+        </div>
+
+        <div id="plants-grid" class="plants-grid">
+          <!-- Plant cards rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ADD PLANT SECTION -->
+    <section id="add-plant" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <h2>Add a New Plant</h2>
+          <p class="section-subtitle">
+            Fill in the details below to start tracking watering and fertilizer reminders.
+          </p>
+        </div>
+
+        <form id="add-plant-form" class="plant-form card" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="plant-name">Plant Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="plant-name"
+                name="name"
+                placeholder="e.g., Aloe Vera"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="plant-type">Plant Type <span class="required">*</span></label>
+              <input
+                type="text"
+                id="plant-type"
+                name="plant_type"
+                placeholder="e.g., Succulent, Indoor, Herb"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="date-added">Date Added <span class="required">*</span></label>
+              <input type="date" id="date-added" name="date_added" required />
+            </div>
+
+            <div class="form-group">
+              <label for="watering-frequency">Watering Frequency <span class="required">*</span></label>
+              <select id="watering-frequency" name="watering_frequency" required>
+                <option value="Daily">Daily</option>
+                <option value="Every 2 Days">Every 2 Days</option>
+                <option value="Weekly" selected>Weekly</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="last-watered">Last Watered Date <span class="required">*</span></label>
+              <input type="date" id="last-watered" name="last_watered_date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fertilizer-date">Fertilizer Reminder Date</label>
+              <input type="date" id="fertilizer-date" name="fertilizer_reminder_date" />
+            </div>
+          </div>
+
+          <!-- Plant Image Picker + Optional Upload/URL -->
+          <div class="form-group">
+            <label>Plant Image (Choose an illustration, paste URL, or upload)</label>
+            <div class="image-picker-row">
+              <div class="preset-images" id="add-preset-images">
+                <button type="button" class="preset-btn active" data-img="/static/images/default-plant.svg" title="Classic Leaf">
+                  <img src="/static/images/default-plant.svg" alt="Classic Leaf" />
+                </button>
+                <button type="button" class="preset-btn" data-img="/static/images/monstera.svg" title="Monstera">
+                  <img src="/static/images/monstera.svg" alt="Monstera" />
+                </button>
+                <button type="button" class="preset-btn" data-img="/static/images/snake-plant.svg" title="Snake Plant">
+                  <img src="/static/images/snake-plant.svg" alt="Snake Plant" />
+                </button>
+                <button type="button" class="preset-btn" data-img="/static/images/succulent.svg" title="Succulent">
+                  <img src="/static/images/succulent.svg" alt="Succulent" />
+                </button>
+                <button type="button" class="preset-btn" data-img="/static/images/fern.svg" title="Fern">
+                  <img src="/static/images/fern.svg" alt="Fern" />
+                </button>
+              </div>
+
+              <div class="image-inputs">
+                <input
+                  type="text"
+                  id="plant-image-url"
+                  name="image_url"
+                  value="/static/images/default-plant.svg"
+                  placeholder="Or paste an image URL..."
+                />
+                <label class="btn btn-outline btn-sm upload-label">
+                  📷 Upload Image
+                  <input type="file" id="plant-image-file" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="plant-notes">Notes</label>
+            <textarea
+              id="plant-notes"
+              name="notes"
+              rows="3"
+              placeholder="Sunlight needs, soil type, or special care tips..."
+            ></textarea>
+          </div>
+
+          <div id="form-error-msg" class="form-alert error hidden"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="save-plant-btn">
+              🌱 Save Plant
+            </button>
+            <button type="reset" class="btn btn-outline" onclick="resetAddForm()">
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. REMINDERS SECTION -->
+    <section id="reminders" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Care Reminders</h2>
+            <p class="section-subtitle">
+              Overdue plants are highlighted so you can water them right away.
+            </p>
+          </div>
+        </div>
+
+        <div class="reminders-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>💧 Watering Reminders</h3>
+              <span class="badge badge-green" id="watering-count-badge">0 due</span>
+            </div>
+            <div id="watering-reminders-list" class="reminder-list">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>🌾 Upcoming Fertilizer Reminders</h3>
+              <span class="badge badge-amber" id="fertilizer-count-badge">0 scheduled</span>
+            </div>
+            <div id="fertilizer-reminders-list" class="reminder-list">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT SECTION -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-content">
+            <span class="pill-tag">🌍 Why Plant Care Matters</span>
+            <h2>About Plant Care Reminder</h2>
+            <p>
+              Indoor and garden plants purify our air, reduce stress, and bring life into
+              our everyday spaces. However, busy schedules often lead to forgotten watering
+              days or missed fertilizer routines.
+            </p>
+            <p>
+              <strong>Plant Care Reminder</strong> is designed to help students, families,
+              and beginners build consistent plant care habits. By keeping track of each
+              plant's unique watering frequency and care notes, we can reduce plant loss,
+              save greenery, and foster stronger environmental awareness in our communities.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar">
+                <span>🌿</span>
+                <h4>Maintain Healthy Plants</h4>
+                <p>Prevent under-watering and over-watering with clear schedules.</p>
+              </div>
+              <div class="pillar">
+                <span>🌎</span>
+                <h4>Save Greenery</h4>
+                <p>Help your home and campus plants thrive year-round.</p>
+              </div>
+              <div class="pillar">
+                <span>💚</span>
+                <h4>Environmental Awareness</h4>
+                <p>Build mindful, eco-friendly habits one plant at a time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Plant Modal -->
+  <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-backdrop" onclick="closeEditModal()"></div>
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit Plant Details</h3>
+        <button type="button" class="close-btn" onclick="closeEditModal()" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="edit-plant-form" novalidate>
+        <input type="hidden" id="edit-plant-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-plant-name">Plant Name <span class="required">*</span></label>
+            <input type="text" id="edit-plant-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-plant-type">Plant Type <span class="required">*</span></label>
+            <input type="text" id="edit-plant-type" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-date-added">Date Added <span class="required">*</span></label>
+            <input type="date" id="edit-date-added" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-watering-frequency">Watering Frequency <span class="required">*</span></label>
+            <select id="edit-watering-frequency" required>
+              <option value="Daily">Daily</option>
+              <option value="Every 2 Days">Every 2 Days</option>
+              <option value="Weekly">Weekly</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-last-watered">Last Watered Date <span class="required">*</span></label>
+            <input type="date" id="edit-last-watered" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-fertilizer-date">Fertilizer Reminder Date</label>
+            <input type="date" id="edit-fertilizer-date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-plant-image-url">Plant Image URL</label>
+          <input type="text" id="edit-plant-image-url" />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-plant-notes">Notes</label>
+          <textarea id="edit-plant-notes" rows="3"></textarea>
+        </div>
+
+        <div id="edit-error-msg" class="form-alert error hidden"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-backdrop" onclick="closeDeleteModal()"></div>
+    <div class="modal-content card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="delete-modal-title">Delete Plant</h3>
+        <button type="button" class="close-btn" onclick="closeDeleteModal()" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+      <p id="delete-modal-text" style="color: var(--text-muted); margin-bottom: 22px;">
+        Are you sure you want to delete this plant?
+      </p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn" onclick="confirmDeletePlant()">
+          🗑️ Yes, Delete
+        </button>
+        <button type="button" class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>🌿 <strong>Plant Care Reminder</strong> — Take Care of Your Plants, Grow a Greener Future.</p>
+      <p class="footer-sub">Built with HTML, CSS, JavaScript, Python Flask &amp; SQLite.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" fill="none">
+  <rect width="480" height="380" rx="32" fill="#EDF7F0"/>
+  <circle cx="240" cy="180" r="140" fill="#D5EEDD"/>
+  <circle cx="360" cy="90" r="36" fill="#FDE68A" opacity="0.8"/>
+  <!-- Left Potted Plant -->
+  <path d="M90 250 L150 250 L140 315 C139 321 134 325 128 325 L112 325 C106 325 101 321 100 315 Z" fill="#D97757"/>
+  <rect x="84" y="242" width="72" height="14" rx="7" fill="#E68A6C"/>
+  <path d="M120 242 C120 205 90 190 78 165 C104 168 118 195 120 242 Z" fill="#2D8A56"/>
+  <path d="M120 242 C120 195 138 165 162 155 C154 185 134 210 120 242 Z" fill="#3FA66C"/>
+  <path d="M120 242 C116 198 118 158 122 135 C132 162 130 202 120 242 Z" fill="#52BD7F"/>
+  <!-- Center Tall Monstera -->
+  <path d="M195 235 L285 235 L273 325 C272 333 265 338 257 338 L223 338 C215 338 208 333 207 325 Z" fill="#F4F6F4" stroke="#CBE3D3" stroke-width="3"/>
+  <rect x="188" y="224" width="104" height="18" rx="9" fill="#FFFFFF" stroke="#CBE3D3" stroke-width="3"/>
+  <path d="M240 224 C238 178 228 145 202 115" stroke="#1E6B43" stroke-width="6" stroke-linecap="round"/>
+  <path d="M240 224 C244 170 258 138 282 110" stroke="#1E6B43" stroke-width="6" stroke-linecap="round"/>
+  <path d="M240 224 C240 165 240 120 240 86" stroke="#1E6B43" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="192" cy="112" rx="34" ry="24" transform="rotate(-25 192 112)" fill="#2D8A56"/>
+  <ellipse cx="288" cy="108" rx="34" ry="24" transform="rotate(25 288 108)" fill="#3FA66C"/>
+  <ellipse cx="240" cy="78" rx="36" ry="28" fill="#52BD7F"/>
+  <!-- Right Succulent -->
+  <path d="M335 262 L395 262 L387 315 C386 321 381 325 375 325 L355 325 C349 325 344 321 343 315 Z" fill="#4E9F76"/>
+  <rect x="330" y="254" width="70" height="13" rx="6.5" fill="#63B88C"/>
+  <path d="M365 254 C350 225 335 215 335 195 C352 205 362 225 365 254 Z" fill="#70D19B"/>
+  <path d="M365 254 C380 225 395 215 395 195 C378 205 368 225 365 254 Z" fill="#52BD7F"/>
+  <path d="M365 254 C358 215 362 188 365 174 C368 188 372 215 365 254 Z" fill="#3FA66C"/>
+  <!-- Water droplets -->
+  <path d="M158 95 C158 95 168 110 168 117 C168 122.5 163.5 127 158 127 C152.5 127 148 122.5 148 117 C148 110 158 95 158 95 Z" fill="#38BDF8"/>
+  <path d="M330 142 C330 142 338 154 338 160 C338 164.4 334.4 168 330 168 C325.6 168 322 164.4 322 160 C322 154 330 142 330 142 Z" fill="#38BDF8"/>
+  <!-- Ground shadow -->
+  <ellipse cx="240" cy="342" rx="170" ry="12" fill="#CBE3D3"/>
+</svg>
